@@ -9,3 +9,4 @@ email-validator>=2.2,<3
 openai>=1.0,<3
 Pillow>=10.0,<13
 pytest>=8.0,<10
+gunicorn
