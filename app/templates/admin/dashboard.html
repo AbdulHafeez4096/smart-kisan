@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Smart Kisan{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2>Smart Kisan Administration</h2>
+    <h4 dir="rtl">اسمارٹ کسان ایڈمن پینل</h4>
+
+    <p class="text-muted">
+        Manage farmers, crops, fertilizers and agriculture alerts.
+    </p>
+
+    <div class="row g-3 mt-3">
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <i class="bi bi-people"></i>
+                <h4>Farmers</h4>
+                <p>Manage farmer accounts.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <i class="bi bi-flower2"></i>
+                <h4>Crops</h4>
+                <p>Manage crop information.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <i class="bi bi-bell"></i>
+                <h4>Alerts</h4>
+                <p>Publish agriculture alerts.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.logout') }}" class="mt-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-danger" type="submit">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

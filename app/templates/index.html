@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}Smart Kisan | Your Agriculture Assistant{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-7">
+                <span class="hero-label">
+                    <i class="bi bi-flower1"></i>
+                    Agriculture Made Easier
+                </span>
+
+                <h1 class="hero-title mt-3">
+                    Your Smart Agriculture Assistant
+                </h1>
+
+                <h2 class="urdu-title" dir="rtl">
+                    آپ کا اپنا ڈیجیٹل زرعی مددگار
+                </h2>
+
+                <p class="hero-description">
+                    Get weather updates, crop guidance, fertilizer
+                    information and AI-powered agricultural support
+                    in your preferred language.
+                </p>
+
+                <p class="urdu-description" dir="rtl">
+                    موسم، فصل، کھاد اور پانی کے بارے میں آسان معلومات
+                    اپنی زبان میں حاصل کریں۔
+                </p>
+
+                <a href="#features" class="btn btn-success btn-lg mt-3">
+                    Explore Smart Kisan
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+                        alt="Green agricultural field"
+                    >
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="container py-5" id="features">
+
+    <div class="section-heading text-center mb-5">
+        <span>OUR SERVICES</span>
+        <h2>Everything a Farmer Needs</h2>
+        <p dir="rtl">کسان کی ضروری معلومات ایک ہی جگہ</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-cloud-sun"></i>
+                </div>
+                <h4>Weather & Alerts</h4>
+                <p dir="rtl">موسم اور کسان الرٹس</p>
+                <p>Weather forecasts, crop advice and important alerts.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <h4>AI Kisan Assistant</h4>
+                <p dir="rtl">مصنوعی ذہانت کا کسان مددگار</p>
+                <p>Ask questions using voice, text or crop pictures.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-flower2"></i>
+                </div>
+                <h4>Fertilizer Guide</h4>
+                <p dir="rtl">کھاد کی مکمل معلومات</p>
+                <p>Learn about fertilizers, nutrients and safe use.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+                <h4>Water Calculator</h4>
+                <p dir="rtl">زمین اور پانی کا حساب</p>
+                <p>Estimate irrigation requirements for your land.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="language-section py-5" id="languages">
+    <div class="container text-center">
+        <h2>Speak Your Language</h2>
+        <p dir="rtl">اپنی پسند کی زبان میں Smart Kisan استعمال کریں</p>
+
+        <div class="language-list">
+            <span>اردو</span>
+            <span>English</span>
+            <span>پنجابی</span>
+            <span>پشتو</span>
+            <span>سندھی</span>
+            <span>سرائیکی</span>
+            <span>بلوچی</span>
+        </div>
+
+        <small class="text-muted d-block mt-3">
+            Voice availability depends on the selected speech service and device.
+        </small>
+    </div>
+</section>
+
+<section class="container py-5 text-center" id="about">
+    <h2>Technology for Better Farming</h2>
+    <p class="text-muted">
+        Practical agricultural information, designed around the needs
+        of Pakistani farmers.
+    </p>
+</section>
+
+{% endblock %}

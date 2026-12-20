@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}Weather Forecast - Smart Kisan{% endblock %}
+
+{% block content %}
+<div class="container py-4 weather-page">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <div>
+            <h1>Weather Forecast</h1>
+            <p class="text-muted mb-0">
+                <i class="bi bi-geo-alt"></i>
+                {{ location_name }}
+            </p>
+        </div>
+        <a href="{{ url_for('weather.index') }}" class="btn btn-outline-success">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+        </a>
+    </div>
+
+    {% if weather %}
+
+    {% set current = weather.current %}
+
+    <div class="weather-current-card mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-1">Current weather</p>
+                <h2 class="display-4 fw-bold">
+                    {{ current.temperature }}°C
+                </h2>
+                <h4>{{ current.description }}</h4>
+                <small>Updated: {{ current.time }}</small>
+            </div>
+
+            <div class="col-md-6">
+                <div class="row g-3 mt-2">
+                    <div class="col-6">
+                        <div class="weather-stat">
+                            <i class="bi bi-droplet"></i>
+                            <strong>{{ current.humidity }}%</strong>
+                            <span>Humidity</span>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="weather-stat">
+                            <i class="bi bi-cloud-rain"></i>
+                            <strong>{{ current.rainfall }} mm</strong>
+                            <span>Rainfall</span>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="weather-stat">
+                            <i class="bi bi-wind"></i>
+                            <strong>{{ current.wind_speed }} km/h</strong>
+                            <span>Wind speed</span>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="weather-stat">
+                            <i class="bi bi-thermometer-half"></i>
+                            <strong>{{ current.temperature }}°C</strong>
+                            <span>Temperature</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="mb-4">
+        <h3 class="mb-3">Weather warnings</h3>
+
+        {% if warnings %}
+            {% for warning in warnings %}
+            <div class="weather-warning mb-3">
+                <strong>
+                    <i class="bi bi-exclamation-triangle"></i>
+                    {{ warning.title_en }}
+                </strong>
+                <p class="mb-1">{{ warning.message_en }}</p>
+                <p class="mb-0" dir="rtl">{{ warning.title_ur }} — {{ warning.message_ur }}</p>
+                <small>Severity: {{ warning.severity|title }}</small>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-success">
+                No rule-based weather warnings were triggered by the
+                current weather data.
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="mb-4">
+        <h3 class="mb-3">Five-day forecast</h3>
+
+        <div class="row g-3">
+            {% for day in weather.forecast %}
+            <div class="col-md-4 col-lg">
+                <div class="forecast-card h-100">
+                    <h6>{{ day.date }}</h6>
+                    <div class="forecast-icon">
+                        <i class="bi bi-cloud-sun"></i>
+                    </div>
+                    <strong>{{ day.description }}</strong>
+
+                    <p class="mt-2 mb-1">
+                        High: {{ day.max_temp }}°C
+                    </p>
+                    <p class="mb-1">
+                        Low: {{ day.min_temp }}°C
+                    </p>
+                    <p class="mb-1">
+                        Rain: {{ day.rainfall }} mm
+                    </p>
+                    <p class="mb-1">
+                        Rain chance: {{ day.rain_probability }}%
+                    </p>
+                    <p class="mb-0">
+                        Wind: {{ day.wind_speed }} km/h
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% else %}
+        <div class="alert alert-info">
+            Weather information is not available.
+            Check your district in your farmer profile and try again.
+        </div>
+    {% endif %}
+
+    <div class="weather-disclaimer mt-4">
+        <strong>Important:</strong>
+        Weather forecasts can change. Check local conditions and
+        agricultural department guidance before making important
+        irrigation, spraying, or harvesting decisions.
+    </div>
+
+    <p class="text-muted small mt-3">
+        Weather data provided by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">
+            Open-Meteo
+        </a>.
+    </p>
+
+</div>
+{% endblock %}

@@ -1,0 +1,961 @@
+:root {
+    --green: #237a45;
+    --dark-green: #15552f;
+    --light-green: #eff8f0;
+    --text: #26352b;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: #ffffff;
+}
+
+.navbar {
+    background: var(--dark-green);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+}
+
+.hero-section {
+    padding: 75px 0;
+    background: linear-gradient(120deg, #eff8f0, #ffffff);
+}
+
+.hero-label {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.hero-title {
+    font-size: clamp(35px, 5vw, 56px);
+    font-weight: 800;
+    color: var(--dark-green);
+    line-height: 1.15;
+}
+
+.urdu-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 15px;
+}
+
+.hero-description {
+    color: #647168;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.urdu-description {
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.btn-success {
+    background: var(--green);
+    border-color: var(--green);
+    border-radius: 10px;
+    padding: 13px 24px;
+}
+
+.hero-image {
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .12);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+}
+
+.section-heading span {
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.feature-card {
+    height: 100%;
+    padding: 28px 22px;
+    border: 1px solid #e7eee8;
+    border-radius: 18px;
+    background: white;
+    transition: .25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.feature-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    background: var(--light-green);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.feature-card h4 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #6b786e;
+    line-height: 1.7;
+}
+
+.language-section {
+    background: var(--light-green);
+}
+
+.language-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.language-list span {
+    padding: 12px 20px;
+    background: white;
+    border-radius: 10px;
+    color: var(--dark-green);
+    font-weight: 700;
+}
+
+.footer {
+    background: var(--dark-green);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 45px 0;
+    }
+    .hero-image img {
+        height: 250px;
+    }
+    .urdu-title {
+        font-size: 25px;
+    }
+}
+
+
+/* AUTHENTICATION */
+
+.auth-card {
+    background: #ffffff;
+    padding: 35px;
+    border: 1px solid #e6eee7;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h2 {
+    color: #15552f;
+    font-weight: 800;
+}
+
+.auth-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    background: #eff8f0;
+    color: #237a45;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 20px;
+}
+
+.auth-card .form-control,
+.auth-card .form-select {
+    min-height: 48px;
+    border-radius: 10px;
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+    border-color: #237a45;
+    box-shadow: 0 0 0 0.2rem rgba(35, 122, 69, 0.12);
+}
+
+
+/* FARMER AND ADMIN DASHBOARD */
+
+.dashboard-card {
+    display: block;
+    height: 100%;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e6eee7;
+    border-radius: 18px;
+    color: #26352b;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: #237a45;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    color: #15552f;
+}
+
+.dashboard-card i {
+    font-size: 38px;
+    color: #237a45;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h4 {
+    font-weight: 700;
+}
+
+.dashboard-card p {
+    color: #68776c;
+    margin-bottom: 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 22px;
+    }
+    .dashboard-card {
+        padding: 20px;
+    }
+}
+
+
+/* SMART KISAN FARMER DASHBOARD */
+
+.farmer-welcome {
+    background: linear-gradient(120deg, #14532d, #27834a);
+    color: white;
+    padding: 35px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.farmer-welcome h2 {
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.farmer-welcome h4 {
+    color: #e5f7e9;
+}
+
+.farmer-welcome p {
+    margin: 7px 0;
+    color: #e5f7e9;
+}
+
+.welcome-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #c7f0d2;
+}
+
+.welcome-icon {
+    font-size: 85px;
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.summary-card {
+    height: 100%;
+    background: white;
+    border: 1px solid #e4eee6;
+    border-radius: 17px;
+    padding: 20px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.summary-card i {
+    font-size: 30px;
+    color: #25834a;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 12px 0 4px;
+    color: #174d2d;
+}
+
+.summary-card p {
+    margin: 0;
+    font-weight: 700;
+}
+
+.summary-card small {
+    color: #738078;
+}
+
+.section-heading h3,
+.dashboard-section h3 {
+    color: #174d2d;
+    font-weight: 800;
+}
+
+.section-heading p,
+.dashboard-section>p {
+    color: #718078;
+}
+
+.service-card {
+    display: block;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid #e3ece5;
+    border-radius: 17px;
+    background: white;
+    color: #24372a;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+a.service-card:hover {
+    transform: translateY(-4px);
+    border-color: #27834a;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    color: #14532d;
+}
+
+.service-card>i {
+    font-size: 35px;
+    color: #27834a;
+    display: block;
+    margin-bottom: 13px;
+}
+
+.service-card h5 {
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.service-card p {
+    margin-bottom: 8px;
+}
+
+.service-card span {
+    font-size: 12px;
+    color: #718078;
+}
+
+.upcoming-card {
+    background: #f7faf7;
+}
+
+.dashboard-section {
+    padding: 25px;
+    border: 1px solid #e3ece5;
+    background: white;
+    border-radius: 18px;
+}
+
+.dashboard-section h3 i {
+    color: #27834a;
+    margin-right: 7px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 15px;
+    background: #f8fbf8;
+    border-radius: 14px;
+}
+
+.empty-state>i {
+    font-size: 35px;
+    color: #27834a;
+}
+
+.empty-state h5 {
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+.alert-item {
+    padding: 17px;
+    margin-bottom: 12px;
+    border: 1px solid #e5ece6;
+    border-left: 4px solid #27834a;
+    border-radius: 12px;
+    background: #fbfdfb;
+}
+
+@media (max-width: 576px) {
+    .farmer-welcome {
+        padding: 23px;
+    }
+    .farmer-welcome h2 {
+        font-size: 21px;
+    }
+    .welcome-icon {
+        font-size: 48px;
+    }
+    .summary-card {
+        padding: 15px 9px;
+    }
+    .summary-card h3 {
+        font-size: 19px;
+    }
+    .service-card {
+        padding: 17px;
+    }
+    .dashboard-section {
+        padding: 17px;
+    }
+}
+
+
+/* PHASE 5 - CROP MANAGEMENT */
+
+.crop-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.crop-page-header h2 {
+    color: #17552f;
+    font-weight: 800;
+}
+
+.crop-page-header h5 {
+    color: #27834a;
+}
+
+.crop-panel {
+    background: #ffffff;
+    border: 1px solid #e3ece5;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+}
+
+.crop-panel h4 {
+    color: #17552f;
+    font-weight: 800;
+}
+
+.crop-panel .form-control,
+.crop-panel .form-select {
+    min-height: 46px;
+    border-radius: 9px;
+}
+
+.crop-panel .form-control:focus,
+.crop-panel .form-select:focus {
+    border-color: #27834a;
+    box-shadow: 0 0 0 0.2rem rgba(39, 131, 74, 0.12);
+}
+
+.available-crop-card {
+    height: 100%;
+    padding: 20px;
+    background: #f8fbf8;
+    border: 1px solid #e3ece5;
+    border-radius: 15px;
+    transition: 0.2s ease;
+}
+
+.available-crop-card:hover {
+    transform: translateY(-3px);
+    border-color: #27834a;
+}
+
+.available-crop-card h5 {
+    margin-top: 12px;
+    font-weight: 800;
+    color: #17552f;
+}
+
+.available-crop-card h6 {
+    color: #27834a;
+}
+
+.crop-season {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e5f4e8;
+    color: #17552f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.crop-period {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #e3ece5;
+}
+
+.crop-period p {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.crop-empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    background: #f8fbf8;
+    border-radius: 15px;
+}
+
+.crop-empty-state i {
+    font-size: 42px;
+    color: #27834a;
+}
+
+.crop-empty-state h5 {
+    margin-top: 12px;
+}
+
+.crop-panel .table {
+    margin-top: 15px;
+}
+
+.crop-panel .table thead th {
+    background: #f0f7f1;
+    color: #17552f;
+    white-space: nowrap;
+}
+
+.crop-panel .table td {
+    vertical-align: middle;
+}
+
+@media (max-width: 576px) {
+    .crop-panel {
+        padding: 17px;
+    }
+    .crop-page-header h2 {
+        font-size: 22px;
+    }
+    .crop-panel .btn {
+        margin-bottom: 4px;
+    }
+}
+
+
+/* PHASE 6: WEATHER */
+
+.weather-page h1 {
+    font-weight: 750;
+    color: #1c5636;
+}
+
+.weather-current-card {
+    background: linear-gradient(135deg, #176b45, #26966a);
+    color: white;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.weather-stat {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.weather-stat i {
+    font-size: 22px;
+}
+
+.weather-stat strong {
+    font-size: 19px;
+}
+
+.weather-stat span {
+    font-size: 13px;
+}
+
+.weather-warning {
+    background: #fff8e6;
+    border-left: 5px solid #e5a000;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.forecast-card {
+    background: #ffffff;
+    border: 1px solid #e6eee8;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.forecast-icon {
+    font-size: 30px;
+    color: #26966a;
+    margin: 12px 0;
+}
+
+.weather-disclaimer {
+    background: #f0f5f1;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 14px;
+}
+
+
+/* PHASE 6: AGRICULTURAL ALERTS */
+
+.farmer-alert-card {
+    background: white;
+    border: 1px solid #e4eae5;
+    border-left: 5px solid #8c9b90;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.farmer-alert-card h5 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.alert-critical {
+    border-left-color: #b42318;
+}
+
+.alert-high {
+    border-left-color: #dc3545;
+}
+
+.alert-medium {
+    border-left-color: #e5a000;
+}
+
+.alert-low {
+    border-left-color: #26966a;
+}
+
+@media (max-width: 768px) {
+    .weather-current-card {
+        padding: 20px;
+    }
+    .forecast-card {
+        padding: 14px;
+    }
+    .farmer-alert-card {
+        padding: 15px;
+    }
+}
+
+
+/* PHASE 7: SMART KISAN AI ASSISTANT */
+
+.ai-assistant-page {
+    min-height: 75vh;
+}
+
+.ai-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.ai-page-heading h1 {
+    color: #195c3a;
+    font-weight: 750;
+}
+
+.ai-history-panel,
+.ai-chat-panel {
+    background: #fff;
+    border: 1px solid #e5ece7;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.ai-history-panel {
+    padding: 18px;
+    min-height: 300px;
+}
+
+.ai-history-panel h5 {
+    color: #195c3a;
+    margin-bottom: 18px;
+}
+
+.ai-history-link {
+    display: block;
+    padding: 11px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    color: #34483b;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.ai-history-link:hover,
+.ai-history-link.active {
+    background: #eaf5ee;
+    color: #176b45;
+}
+
+.ai-chat-panel {
+    overflow: hidden;
+}
+
+.ai-chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #176b45;
+    color: white;
+}
+
+.ai-robot-icon {
+    font-size: 32px;
+}
+
+.ai-chat-messages {
+    padding: 25px;
+    min-height: 380px;
+    max-height: 560px;
+    overflow-y: auto;
+    background: #f8fbf8;
+}
+
+.chat-message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.chat-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e3f1e7;
+    color: #176b45;
+    font-size: 18px;
+}
+
+.chat-message-content {
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.chat-message-content p {
+    margin: 7px 0;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+.farmer-message {
+    flex-direction: row-reverse;
+}
+
+.farmer-message .chat-message-content {
+    background: #e5f3e9;
+    padding: 12px 15px;
+    border-radius: 13px 3px 13px 13px;
+}
+
+.assistant-message .chat-message-content {
+    background: white;
+    padding: 12px 15px;
+    border: 1px solid #e7eee8;
+    border-radius: 3px 13px 13px 13px;
+}
+
+.ai-welcome-message {
+    text-align: center;
+    max-width: 550px;
+    margin: 35px auto;
+}
+
+.ai-welcome-icon {
+    font-size: 45px;
+    color: #26966a;
+    margin-bottom: 15px;
+}
+
+.ai-welcome-message h3 {
+    color: #195c3a;
+    font-weight: 700;
+}
+
+.ai-suggestions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.ai-suggestion {
+    border: 1px solid #cbded0;
+    border-radius: 20px;
+    background: white;
+    color: #176b45;
+    padding: 9px 14px;
+    font-size: 13px;
+}
+
+.ai-suggestion:hover {
+    background: #eaf5ee;
+}
+
+.ai-chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 18px;
+    border-top: 1px solid #e5ece7;
+}
+
+.ai-chat-form textarea {
+    resize: vertical;
+    min-height: 55px;
+}
+
+.ai-send-button {
+    min-height: 48px;
+    white-space: nowrap;
+}
+
+.ai-chat-note {
+    padding: 0 18px 15px;
+    color: #68766c;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .ai-chat-messages {
+        min-height: 320px;
+        padding: 15px;
+    }
+    .ai-chat-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .ai-send-button {
+        width: 100%;
+    }
+    .chat-message-content {
+        max-width: 90%;
+    }
+}
+
+
+/* AI image upload */
+
+.ai-image-form {
+    padding: 18px;
+    border-top: 1px solid #e5ece7;
+    background: #fff;
+}
+
+.ai-image-form .form-control {
+    max-width: 100%;
+}
+
+.chat-uploaded-image {
+    display: block;
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 10px 0;
+    border: 1px solid #dce8df;
+}
+
+
+/* PHASE 7: IMAGE AND VOICE FEATURES */
+
+.voice-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.voice-controls button {
+    min-height: 43px;
+}
+
+#voiceStatus {
+    min-height: 22px;
+    line-height: 1.5;
+}
+
+.ai-image-form {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.ai-image-form label {
+    font-weight: 600;
+    color: #195c3a;
+}
+
+.chat-uploaded-image {
+    cursor: zoom-in;
+    object-fit: contain;
+    background: #f4f7f4;
+}
+
+.speak-answer {
+    margin-top: 5px;
+}
+
+@media (max-width: 576px) {
+    .voice-controls {
+        flex-direction: column;
+    }
+    .voice-controls button {
+        width: 100%;
+    }
+    .chat-uploaded-image {
+        max-width: 100%;
+    }
+}

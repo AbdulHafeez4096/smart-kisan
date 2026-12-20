@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Agricultural Alerts - Smart Kisan{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h1>Agricultural Alerts</h1>
+        <p class="text-muted">
+            Important weather and farming information for your area.
+        </p>
+    </div>
+
+    {% if alerts %}
+
+        {% for alert in alerts %}
+        <div class="farmer-alert-card mb-3
+            {% if alert.severity == 'critical' %}alert-critical
+            {% elif alert.severity == 'high' %}alert-high
+            {% elif alert.severity == 'medium' %}alert-medium
+            {% else %}alert-low{% endif %}">
+
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div>
+                    {% if current_user.language == 'ur' %}
+                        <h5 dir="rtl">{{ alert.title_ur or alert.title_en }}</h5>
+                        <p dir="rtl">
+                            {{ alert.message_ur or alert.message_en }}
+                        </p>
+                    {% else %}
+                        <h5>{{ alert.title_en }}</h5>
+                        <p>{{ alert.message_en }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="text-end">
+                    <span class="badge bg-secondary">
+                        {{ alert.severity|title }}
+                    </span>
+                    <br>
+                    <span class="badge bg-info text-dark mt-2">
+                        {{ alert.alert_type|title }}
+                    </span>
+                </div>
+            </div>
+
+            {% if alert.read_at %}
+                <span class="text-success small">
+                    <i class="bi bi-check-circle"></i> Read
+                </span>
+            {% else %}
+                <form method="POST"
+                      action="{{ url_for('alerts.mark_read', alert_id=alert.id) }}">
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="btn btn-sm btn-success">
+                        <i class="bi bi-check2"></i> Mark as read
+                    </button>
+                </form>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="alert alert-info">
+            <h5>No active alerts</h5>
+            <p class="mb-0">
+                There are currently no active agricultural alerts
+                for your registered district.
+            </p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

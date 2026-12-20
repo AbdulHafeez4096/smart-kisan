@@ -1,0 +1,269 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Crops | Smart Kisan{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="crop-page-header mb-4">
+        <div>
+            <h2><i class="bi bi-tree"></i> My Crop Management</h2>
+            <h5 dir="rtl">میری فصلوں کا انتظام</h5>
+            <p>Register and manage the crops on your farm.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard.index') }}"
+           class="btn btn-outline-success">
+            <i class="bi bi-arrow-left"></i> Dashboard
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Add crop form -->
+    <section class="crop-panel mb-4">
+
+        <h4><i class="bi bi-plus-circle"></i> Register a New Crop</h4>
+        <p dir="rtl">اپنی نئی فصل رجسٹر کریں</p>
+
+        {% if available_crops %}
+
+        <form method="POST" action="{{ url_for('crops.add') }}">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Select Crop</label>
+                    <select name="crop_id" class="form-select" required>
+                        <option value="">Choose a crop</option>
+
+                        {% for crop in available_crops %}
+                        <option value="{{ crop.id }}">
+                            {{ crop.crop_name_en }}
+                            {% if crop.crop_name_ur %}
+                                - {{ crop.crop_name_ur }}
+                            {% endif %}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Land Area</label>
+                    <input type="number"
+                           name="land_area"
+                           class="form-control"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="Enter land area"
+                           required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Land Measurement Unit</label>
+                    <select name="land_unit" class="form-select" required>
+                        {% for value, label in land_units.items() %}
+                        <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Growth Stage</label>
+                    <select name="growth_stage"
+                            class="form-select"
+                            required>
+                        <option value="">Select growth stage</option>
+
+                        {% for stage in growth_stages %}
+                        <option value="{{ stage }}">{{ stage }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Sowing Date</label>
+                    <input type="date"
+                           name="sowing_date"
+                           class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Expected Harvest Date
+                    </label>
+                    <input type="date"
+                           name="expected_harvest_date"
+                           class="form-control">
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-plus-lg"></i>
+                        Add Crop to My Farm
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+        {% else %}
+            <div class="alert alert-warning">
+                No crops are available in the database.
+                Please contact the administrator.
+            </div>
+        {% endif %}
+
+    </section>
+
+    <!-- Available crops -->
+    <section class="crop-panel mb-4">
+        <h4>Available Crops</h4>
+        <p dir="rtl">دستیاب فصلیں</p>
+
+        <div class="row g-3">
+            {% for crop in available_crops %}
+            <div class="col-md-6 col-lg-4">
+                <div class="available-crop-card">
+                    <span class="crop-season">
+                        {{ crop.season or "Season not specified" }}
+                    </span>
+
+                    <h5>{{ crop.crop_name_en }}</h5>
+
+                    <h6 dir="rtl">{{ crop.crop_name_ur or "" }}</h6>
+
+                    <p class="text-muted small">
+                        {{ crop.scientific_name or "" }}
+                    </p>
+
+                    <div class="crop-period">
+                        <p>
+                            <strong>Sowing:</strong>
+                            {{ crop.sowing_period or "Not specified" }}
+                        </p>
+                        <p>
+                            <strong>Harvesting:</strong>
+                            {{ crop.harvesting_period or "Not specified" }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+                <p>No crop information available.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Farmer's registered crops -->
+    <section class="crop-panel">
+        <h4><i class="bi bi-list-check"></i> My Registered Crops</h4>
+        <p dir="rtl">میری رجسٹرڈ فصلیں</p>
+
+        {% if farmer_crops %}
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Land</th>
+                        <th>Growth Stage</th>
+                        <th>Sowing</th>
+                        <th>Expected Harvest</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for crop in farmer_crops %}
+                    <tr>
+                        <td>
+                            <strong>{{ crop.crop_name_en }}</strong>
+                            <br>
+                            <span dir="rtl">
+                                {{ crop.crop_name_ur or "" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ crop.land_area }} {{ crop.land_unit }}
+                        </td>
+
+                        <td>
+                            <span class="badge text-bg-success">
+                                {{ crop.growth_stage }}
+                            </span>
+                        </td>
+
+                        <td>{{ crop.sowing_date or "—" }}</td>
+
+                        <td>
+                            {{ crop.expected_harvest_date or "—" }}
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a href="{{ url_for(
+                                    'crops.edit',
+                                    farmer_crop_id=crop.farmer_crop_id
+                                ) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'crops.delete',
+                                          farmer_crop_id=crop.farmer_crop_id
+                                      ) }}"
+                                      onsubmit="return confirm('Are you sure you want to remove this crop?');">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="crop-empty-state">
+            <i class="bi bi-flower2"></i>
+            <h5>No crops registered yet</h5>
+            <p dir="rtl">آپ نے ابھی تک اپنی کوئی فصل رجسٹر نہیں کی۔</p>
+            <p>Add your first crop using the form above.</p>
+        </div>
+
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,310 @@
+
+{% extends "base.html" %}
+
+{% block title %}Farmer Dashboard | Smart Kisan{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Welcome section -->
+    <section class="farmer-welcome mb-4">
+        <div>
+            <span class="welcome-label">SMART KISAN</span>
+            <h2>Assalam-o-Alaikum, {{ farmer.name }}!</h2>
+            <h4 dir="rtl">السلام علیکم، {{ farmer.name }} </h4>
+            <p>
+                Your farming information and agricultural services
+                are available here.
+            </p>
+            <p dir="rtl">
+                آپ کی فصلوں اور زراعت سے متعلق معلومات یہاں دستیاب ہیں۔
+            </p>
+        </div>
+        <div class="welcome-icon">
+            <i class="bi bi-flower1"></i>
+        </div>
+    </section>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-card">
+                <i class="bi bi-flower2"></i>
+                <h3>{{ total_crops }}</h3>
+                <p>My Crops</p>
+                <small>میری فصلیں</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-card">
+                <i class="bi bi-bell"></i>
+                <h3>{{ unread_alerts }}</h3>
+                <p>New Alerts</p>
+                <small>نئے الرٹس</small>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-card">
+                <i class="bi bi-geo-alt"></i>
+                <h3>{{ farmer.district or "Not set" }}</h3>
+                <p>My District</p>
+                <small>میرا ضلع</small>
+                <strong>
+        {{ farmer.district or 'District not provided' }},
+        {{ farmer.province or 'Province not provided' }}
+    </strong>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-card">
+                <i class="bi bi-translate"></i>
+                <h3>{{ farmer.language|upper }}</h3>
+                <p>My Language</p>
+                <small>میری زبان</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Services -->
+    <div class="section-heading mb-3">
+        <h3>Farmer Services</h3>
+        <p dir="rtl">کسانوں کے لیے سہولیات</p>
+    </div>
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-6 col-lg-4">
+            <a href="#weather-panel" class="service-card">
+                <i class="bi bi-cloud-sun"></i>
+                <h5>Weather</h5>
+                <p dir="rtl">موسم کی معلومات</p>
+                <span>View weather section</span>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="{{ url_for('crops.index') }}" class="service-card">
+                <i class="bi bi-tree"></i>
+                <h5>My Crops</h5>
+                <p dir="rtl">میری فصلیں</p>
+                <span>View registered crops</span>
+            </a>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <a href="#alerts-panel" class="service-card">
+                <i class="bi bi-bell"></i>
+                <h5>Kisan Alerts</h5>
+                <p dir="rtl">کسان الرٹس</p>
+                <span>View latest alerts</span>
+            </a>
+        </div>
+        
+
+
+
+            <a href="{{ url_for('chatbot.index') }}" class="service-card">
+                <div class="service-icon">
+                <i class="bi bi-robot"></i>
+                    </div>
+                        <h5>AI Agriculture Assistant</h5>
+                         <p>Ask farming questions and get AI-powered guidance.</p>
+                        </a>
+
+
+        
+        <!--remove-->
+
+            <a href="{{ url_for('weather.index') }}" class="service-card">
+            <div class="service-icon">
+              <i class="bi bi-cloud-sun"></i>
+                </div>
+            <h5>Weather Forecast</h5>
+                 <p>Check today's weather and five-day forecast.</p>
+                        </a>
+
+            <a href="{{ url_for('alerts.index') }}" class="service-card">
+                    <div class="service-icon">
+                    <i class="bi bi-bell"></i>
+                     </div>
+                        <h5>Agricultural Alerts</h5>
+                         <p>View important farming and weather notifications.</p>
+                        </a>
+        <!--add-->
+
+        <div class="col-6 col-lg-4">
+            <div class="service-card upcoming-card">
+                <i class="bi bi-robot"></i>
+                <h5>AI Assistant</h5>
+                <p dir="rtl">مصنوعی ذہانت مددگار</p>
+                <span>Coming in AI phase</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <div class="service-card upcoming-card">
+                <i class="bi bi-flower2"></i>
+                <h5>Fertilizers</h5>
+                <p dir="rtl">کھاد کی معلومات</p>
+                <span>Coming in fertilizer phase</span>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-4">
+            <div class="service-card upcoming-card">
+                <i class="bi bi-droplet"></i>
+                <h5>Water Calculator</h5>
+                <p dir="rtl">پانی کا حساب</p>
+                <span>Coming in calculator phase</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Weather placeholder -->
+    <section id="weather-panel" class="dashboard-section mb-4">
+        <h3><i class="bi bi-cloud-sun"></i> Weather Information</h3>
+        <p dir="rtl">موسم کی معلومات</p>
+        <p class="text-muted">
+            Your district:
+            <strong>{{ farmer.district or "Please add your district" }}</strong>
+        </p>
+        <div class="alert alert-info mb-0">
+            Live weather forecasts will be connected in the Weather
+            Development Phase.
+        </div>
+    </section>
+
+    <!-- Registered crops -->
+    <section id="crop-panel" class="dashboard-section mb-4">
+        <h3><i class="bi bi-tree"></i> My Registered Crops</h3>
+        <p dir="rtl">میری رجسٹرڈ فصلیں</p>
+
+        {% if farmer_crops %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Crop</th>
+                            <th>Land Area</th>
+                            <th>Growth Stage</th>
+                            <th>Sowing Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for crop in farmer_crops %}
+                        <tr>
+                            <td>
+                                <strong>{{ crop.crop_name_en }}</strong><br>
+                                <span dir="rtl">{{ crop.crop_name_ur or "" }}</span>
+                            </td>
+                            <td>
+                                {{ crop.land_area }} {{ crop.land_unit }}
+                            </td>
+                            <td>
+                                {{ crop.growth_stage or "Not specified" }}
+                            </td>
+                            <td>
+                                {{ crop.sowing_date or "Not specified" }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-flower2"></i>
+                <h5>No crops registered yet</h5>
+                <p dir="rtl">آپ نے ابھی کوئی فصل رجسٹر نہیں کی۔</p>
+                <p class="text-muted">
+                    Crop registration will be available in the Crop
+                    Management Phase.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Recent alerts -->
+    <section id="alerts-panel" class="dashboard-section mb-4">
+        <h3><i class="bi bi-bell"></i> Recent Kisan Alerts</h3>
+        <p dir="rtl">حالیہ کسان الرٹس</p>
+
+        {% if recent_alerts %}
+            {% for alert in recent_alerts %}
+                <div class="alert-item">
+                    <div class="d-flex justify-content-between flex-wrap gap-2">
+                        <strong>
+                            {{ alert.title_ur if farmer.language == 'ur'
+                               and alert.title_ur else alert.title_en }}
+                        </strong>
+                        <span class="badge text-bg-secondary">
+                            {{ alert.severity|title }}
+                        </span>
+                    </div>
+
+                    <p class="mt-2 mb-1">
+                        {{ alert.message_ur if farmer.language == 'ur'
+                           and alert.message_ur else alert.message_en }}
+                    </p>
+
+                    <small class="text-muted">
+                        {{ alert.alert_type|title }} alert
+                        {% if alert.created_at %}
+                            · {{ alert.created_at.strftime("%d %b %Y") }}
+                        {% endif %}
+                    </small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-check-circle"></i>
+                <h5>No current alerts</h5>
+                <p>There are no matching alerts for your location.</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Account details -->
+    <section class="dashboard-section mb-4">
+        <h3><i class="bi bi-person-circle"></i> My Account</h3>
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <strong>Name:</strong> {{ farmer.name }}
+            </div>
+            <div class="col-md-6">
+                <strong>Phone:</strong> {{ farmer.phone }}
+            </div>
+            <div class="col-md-6">
+                <strong>Email:</strong> {{ farmer.email or "Not provided" }}
+            </div>
+            <div class="col-md-6">
+                <strong>Province:</strong> {{ farmer.province or "Not provided" }}
+            </div>
+        </div>
+    </section>
+
+    <!-- Logout -->
+    <form method="POST"
+          action="{{ url_for('auth.logout') }}"
+          class="text-end mb-4">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button class="btn btn-outline-danger" type="submit">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

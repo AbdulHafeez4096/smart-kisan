@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+
+{% block title %}Access Denied{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <h1>403</h1>
+    <h2>Access Denied</h2>
+    <p>You do not have permission to access this page.</p>
+    <p dir="rtl">آپ کو اس صفحے تک رسائی کی اجازت نہیں ہے۔</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-success">
+        Go Home
+    </a>
+</div>
+{% endblock %}

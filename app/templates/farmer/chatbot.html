@@ -1,0 +1,281 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Agriculture Assistant - Smart Kisan{% endblock %}
+
+{% block content %}
+
+<div class="container py-4 ai-assistant-page">
+
+    <div class="ai-page-heading mb-4">
+        <div>
+            <h1>
+                <i class="bi bi-robot"></i>
+                Smart Kisan AI Assistant
+            </h1>
+            <p class="text-muted">
+                Ask questions about crops, soil, fertilizer,
+                irrigation and farming problems.
+            </p>
+        </div>
+
+        <a href="{{ url_for('chatbot.index') }}"
+           class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> New Chat
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Conversation history -->
+        <div class="col-lg-3">
+            <div class="ai-history-panel">
+                <h5>Recent Conversations</h5>
+
+                {% if sessions %}
+                    {% for session in sessions %}
+                        <a href="{{ url_for('chatbot.index', session_id=session.id) }}"
+                           class="ai-history-link
+                           {% if active_session and active_session.id == session.id %}active{% endif %}">
+                            <i class="bi bi-chat-left-text"></i>
+                            {{ session.title[:45] }}
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted small">
+                        Your conversations will appear here.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Main chat -->
+        <div class="col-lg-9">
+            <div class="ai-chat-panel">
+
+                <div class="ai-chat-header">
+                    <div>
+                        <h5 class="mb-1">Agriculture Assistant</h5>
+                        <small>Ask your farming question below.</small>
+                    </div>
+                    <i class="bi bi-robot ai-robot-icon"></i>
+                </div>
+
+                <!-- Messages -->
+                <div class="ai-chat-messages" id="chatMessages">
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="chat-message
+                                {% if message.sender == 'farmer' %}
+                                    farmer-message
+                                {% else %}
+                                    assistant-message
+                                {% endif %}">
+
+                                <div class="chat-avatar">
+                                    {% if message.sender == 'farmer' %}
+                                        <i class="bi bi-person"></i>
+                                    {% else %}
+                                        <i class="bi bi-robot"></i>
+                                    {% endif %}
+                                </div>
+
+                                <div class="chat-message-content">
+
+                                    <strong>
+                                        {% if message.sender == 'farmer' %}
+                                            You
+                                        {% else %}
+                                            Smart Kisan AI
+                                        {% endif %}
+                                    </strong>
+
+                                    {% if message.image_path %}
+                                        <img
+                                            src="{{ url_for('chatbot.view_uploaded_photo', message_id=message.id) }}"
+                                            alt="Uploaded crop photograph"
+                                            class="chat-uploaded-image">
+                                    {% endif %}
+
+                                    <p>{{ message.message_text }}</p>
+
+                                    {% if message.sender == 'assistant' %}
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-success speak-answer"
+                                                data-speak="{{ message.message_text|e }}">
+                                            <i class="bi bi-volume-up"></i>
+                                            Read answer aloud
+                                        </button>
+                                    {% endif %}
+
+                                    <small class="text-muted">
+                                        {{ message.created_at }}
+                                    </small>
+
+                                </div>
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="ai-welcome-message">
+                            <div class="ai-welcome-icon">
+                                <i class="bi bi-flower1"></i>
+                            </div>
+
+                            <h3>How can I help your farm today?</h3>
+
+                            <p>
+                                Ask questions in your selected language.
+                            </p>
+
+                            <div class="ai-suggestions">
+
+                                <button type="button"
+                                        class="ai-suggestion"
+                                        data-question="How should I care for my wheat crop?">
+                                    Wheat crop care
+                                </button>
+
+                                <button type="button"
+                                        class="ai-suggestion"
+                                        data-question="What information is needed before applying fertilizer?">
+                                    Fertilizer guidance
+                                </button>
+
+                                <button type="button"
+                                        class="ai-suggestion"
+                                        data-question="How can I identify common plant diseases?">
+                                    Plant diseases
+                                </button>
+
+                                <button type="button"
+                                        class="ai-suggestion"
+                                        data-question="How can I plan irrigation for my crop?">
+                                    Irrigation advice
+                                </button>
+
+                            </div>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Text chat form -->
+                <form method="POST"
+                      action="{% if active_session %}{{ url_for('chatbot.index', session_id=active_session.id) }}{% else %}{{ url_for('chatbot.index') }}{% endif %}"
+                      class="ai-chat-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="voice-controls">
+
+                        <button type="button"
+                                id="startRecording"
+                                class="btn btn-outline-success">
+                            <i class="bi bi-mic-fill"></i>
+                            Start speaking
+                        </button>
+
+                        <button type="button"
+                                id="stopRecording"
+                                class="btn btn-outline-danger"
+                                disabled>
+                            <i class="bi bi-stop-circle"></i>
+                            Stop recording
+                        </button>
+
+                    </div>
+
+                    <p id="voiceStatus"
+                       class="small text-muted"
+                       aria-live="polite">
+                        You can speak your farming question instead of typing.
+                    </p>
+
+                    <textarea
+                        name="message"
+                        id="chatInput"
+                        class="form-control"
+                        rows="2"
+                        maxlength="2000"
+                        placeholder="Write your farming question..."
+                        required></textarea>
+
+                    <button type="submit"
+                            class="btn btn-success ai-send-button">
+                        <i class="bi bi-send-fill"></i>
+                        Send
+                    </button>
+
+                </form>
+
+                <!-- Independent image upload form -->
+                <form method="POST"
+                      action="{{ url_for('chatbot.upload_crop_image') }}"
+                      enctype="multipart/form-data"
+                      class="ai-image-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    {% if active_session %}
+                        <input type="hidden"
+                               name="session_id"
+                               value="{{ active_session.id }}">
+                    {% endif %}
+
+                    <label for="cropImage" class="form-label">
+                        <i class="bi bi-camera"></i>
+                        Upload a crop, leaf, fruit or pest photograph
+                    </label>
+
+                    <input type="file"
+                           name="image"
+                           id="cropImage"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,.webp"
+                           required>
+
+                    <input type="text"
+                           name="image_question"
+                           class="form-control mt-2"
+                           maxlength="1000"
+                           placeholder="Why are these leaves turning yellow?">
+
+                    <button type="submit"
+                            class="btn btn-outline-success mt-2">
+                        <i class="bi bi-image"></i>
+                        Analyze Photograph
+                    </button>
+
+                </form>
+
+                <p class="small text-muted mt-3">
+                    Spoken answers use computer-generated speech.
+                    Available voices depend on your browser and device.
+                </p>
+
+                <div class="ai-chat-note">
+                    AI answers are informational. Confirm important
+                    fertilizer and pesticide decisions with local
+                    agricultural experts and product labels.
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+{% endblock %}
