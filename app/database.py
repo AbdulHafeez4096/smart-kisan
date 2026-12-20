@@ -1,36 +1,31 @@
+import sqlite3
+import os
 
-import mysql.connector
-from mysql.connector import pooling
-
-_pool = None
-
+DB_PATH = os.path.join(os.path.dirname(__file__), "smart_kisan.db")
 
 def init_db_pool(app):
-    global _pool
-
-    if _pool is not None:
-        return
-
-    db_config = {
-        "pool_name": "smart_kisan_pool",
-        "pool_size": 5,
-        "host": app.config["MYSQL_HOST"],
-        "port": app.config["MYSQL_PORT"],
-        "user": app.config["MYSQL_USER"],
-        "password": app.config["MYSQL_PASSWORD"],
-        "database": app.config["MYSQL_DATABASE"],
-        "charset": "utf8mb4",
-        "use_unicode": True,
-    }
-
-    _pool = pooling.MySQLConnectionPool(**db_config)
-
+    init_db()
+    return
 
 def get_db_connection():
-    if _pool is None:
-        raise RuntimeError(
-            "Database connection pool has not been initialized. "
-            "Call create_app() before accessing the database."
-        )
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
 
-    return _pool.get_connection()
+def close_db_connection(conn):
+    if conn:
+        conn.close()
+
+def init_db():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            email TEXT UNIQUE,
+            password TEXT
+        )
+    """)
+    conn.commit()
+    conn.close()
